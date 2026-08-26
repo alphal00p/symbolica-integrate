@@ -228,7 +228,7 @@ dependencies = [
 [[package]]
 name = "graphica"
 version = "2.1.0"
-source = "git+https://github.com/alphal00p/symbolica.git?rev=e5c3fbf94db81fb71dd4da9837bd72186a77b1c0#e5c3fbf94db81fb71dd4da9837bd72186a77b1c0"
+source = "git+https://github.com/symbolica-dev/symbolica.git?rev=d6bb961d22c026c4866b2e698f56fbb964c4ee0e#d6bb961d22c026c4866b2e698f56fbb964c4ee0e"
 dependencies = [
  "ahash",
  "dyn-clone",
@@ -402,7 +402,7 @@ dependencies = [
 [[package]]
 name = "numerica"
 version = "2.2.0"
-source = "git+https://github.com/alphal00p/symbolica.git?rev=e5c3fbf94db81fb71dd4da9837bd72186a77b1c0#e5c3fbf94db81fb71dd4da9837bd72186a77b1c0"
+source = "git+https://github.com/symbolica-dev/symbolica.git?rev=d6bb961d22c026c4866b2e698f56fbb964c4ee0e#d6bb961d22c026c4866b2e698f56fbb964c4ee0e"
 dependencies = [
  "ahash",
  "colored",
@@ -701,7 +701,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "symbolica"
 version = "2.2.0"
-source = "git+https://github.com/alphal00p/symbolica.git?rev=e5c3fbf94db81fb71dd4da9837bd72186a77b1c0#e5c3fbf94db81fb71dd4da9837bd72186a77b1c0"
+source = "git+https://github.com/symbolica-dev/symbolica.git?rev=d6bb961d22c026c4866b2e698f56fbb964c4ee0e#d6bb961d22c026c4866b2e698f56fbb964c4ee0e"
 dependencies = [
  "ahash",
  "append-only-vec",
