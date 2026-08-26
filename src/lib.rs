@@ -822,16 +822,21 @@ fn rubi_symbolica_rational_polynomial_rename_temporary(
     z: Symbol,
 ) -> RationalPolynomial<IntegerRing, u8> {
     let mut polynomial = polynomial.to_owned();
-    let mut variables = polynomial.get_variables().as_ref().to_owned();
-    for variable in &mut variables {
-        if matches!(variable, PolyVariable::Temporary(_)) {
-            *variable = z.into();
-        }
+    let temporary_variables: Vec<_> = polynomial
+        .get_variables()
+        .iter()
+        .filter(|variable| matches!(variable, PolyVariable::Temporary(_)))
+        .cloned()
+        .collect();
+    let z_variable = z.into();
+    for temporary in temporary_variables {
+        polynomial
+            .numerator
+            .rename_variable(&temporary, &z_variable);
+        polynomial
+            .denominator
+            .rename_variable(&temporary, &z_variable);
     }
-
-    let variables = Arc::new(variables);
-    polynomial.numerator.variables = variables.to_owned();
-    polynomial.denominator.variables = variables;
     polynomial
 }
 
@@ -10390,13 +10395,13 @@ fn rubi_poly_gcd(left: &Atom, right: &Atom, x: Symbol) -> Option<Atom> {
     // operands use exactly the same multivariate ring.
     let initial_left = left.try_to_polynomial::<_, u32>(&Q, None).ok()?;
     let right_polynomial = right
-        .try_to_polynomial::<_, u32>(&Q, Some(initial_left.variables.to_owned()))
+        .try_to_polynomial::<_, u32>(&Q, Some(initial_left.variables().to_owned()))
         .ok()?;
     let left_polynomial = left
-        .try_to_polynomial::<_, u32>(&Q, Some(right_polynomial.variables.to_owned()))
+        .try_to_polynomial::<_, u32>(&Q, Some(right_polynomial.variables().to_owned()))
         .ok()?;
     if left_polynomial
-        .variables
+        .variables()
         .iter()
         .any(|variable| !matches!(variable, PolyVariable::Symbol(_)))
     {
@@ -25057,6 +25062,39 @@ mod tests {
 
         assert_eq!(integrand.integrate(x), expected);
         assert_eq!(integrand.as_view().integrate(x), expected);
+    }
+
+    #[test]
+    fn rootsum_temporary_rename_preserves_rational_polynomial_columns() {
+        let t = symbol!("t");
+        let x = symbol!("x");
+        let z = symbol!("z");
+        let variables = Arc::new(vec![t.into(), x.into()]);
+        let mut rational = parse!("(t^2+x)/(1+t*x)")
+            .try_to_rational_polynomial::<_, _, u8>(&Q, &Z, Some(variables))
+            .expect("test rational function should convert");
+        let t_variable = t.into();
+        let temporary = PolyVariable::Temporary(7);
+        rational.numerator.rename_variable(&t_variable, &temporary);
+        rational
+            .denominator
+            .rename_variable(&t_variable, &temporary);
+
+        let renamed = rubi_symbolica_rational_polynomial_rename_temporary(&rational, z);
+
+        assert_eq!(
+            renamed.numerator.variables(),
+            renamed.denominator.variables()
+        );
+        assert_eq!(
+            renamed.get_variables().as_ref(),
+            &[PolyVariable::Symbol(z), PolyVariable::Symbol(x)]
+        );
+        let residual = (renamed.to_expression() - parse!("(z^2+x)/(1+z*x)")).together();
+        assert!(
+            residual.is_zero(),
+            "renaming must preserve each variable's exponent column: {residual}"
+        );
     }
 
     #[test]
