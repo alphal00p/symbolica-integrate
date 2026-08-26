@@ -25090,6 +25090,39 @@ mod tests {
     }
 
     #[test]
+    fn rootsum_temporary_rename_preserves_rational_polynomial_columns() {
+        let t = symbol!("t");
+        let x = symbol!("x");
+        let z = symbol!("z");
+        let variables = Arc::new(vec![t.into(), x.into()]);
+        let mut rational = parse!("(t^2+x)/(1+t*x)")
+            .try_to_rational_polynomial::<_, _, u8>(&Q, &Z, Some(variables))
+            .expect("test rational function should convert");
+        let t_variable = t.into();
+        let temporary = PolyVariable::Temporary(7);
+        rational.numerator.rename_variable(&t_variable, &temporary);
+        rational
+            .denominator
+            .rename_variable(&t_variable, &temporary);
+
+        let renamed = rubi_symbolica_rational_polynomial_rename_temporary(&rational, z);
+
+        assert_eq!(
+            renamed.numerator.variables(),
+            renamed.denominator.variables()
+        );
+        assert_eq!(
+            renamed.get_variables().as_ref(),
+            &[PolyVariable::Symbol(z), PolyVariable::Symbol(x)]
+        );
+        let residual = (renamed.to_expression() - parse!("(z^2+x)/(1+z*x)")).together();
+        assert!(
+            residual.is_zero(),
+            "renaming must preserve each variable's exponent column: {residual}"
+        );
+    }
+
+    #[test]
     fn integral_functions_extension_uses_registered_function_heads() {
         let x = parse!("x");
 

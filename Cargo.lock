@@ -228,7 +228,7 @@ dependencies = [
 [[package]]
 name = "graphica"
 version = "2.1.0"
-source = "git+https://github.com/symbolica-dev/symbolica.git?branch=dev#680f51f5b70c0ad00a2cc7745206b3c7de9af2c1"
+source = "git+https://github.com/alphal00p/symbolica.git?rev=e5c3fbf94db81fb71dd4da9837bd72186a77b1c0#e5c3fbf94db81fb71dd4da9837bd72186a77b1c0"
 dependencies = [
  "ahash",
  "dyn-clone",
@@ -402,7 +402,7 @@ dependencies = [
 [[package]]
 name = "numerica"
 version = "2.2.0"
-source = "git+https://github.com/symbolica-dev/symbolica.git?branch=dev#680f51f5b70c0ad00a2cc7745206b3c7de9af2c1"
+source = "git+https://github.com/alphal00p/symbolica.git?rev=e5c3fbf94db81fb71dd4da9837bd72186a77b1c0#e5c3fbf94db81fb71dd4da9837bd72186a77b1c0"
 dependencies = [
  "ahash",
  "colored",
@@ -414,7 +414,7 @@ dependencies = [
  "rug",
  "simba",
  "smallvec",
- "wide 1.5.0",
+ "wide 1.6.1",
  "xprec",
 ]
 
@@ -701,7 +701,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "symbolica"
 version = "2.2.0"
-source = "git+https://github.com/symbolica-dev/symbolica.git?branch=dev#680f51f5b70c0ad00a2cc7745206b3c7de9af2c1"
+source = "git+https://github.com/alphal00p/symbolica.git?rev=e5c3fbf94db81fb71dd4da9837bd72186a77b1c0#e5c3fbf94db81fb71dd4da9837bd72186a77b1c0"
 dependencies = [
  "ahash",
  "append-only-vec",
@@ -725,7 +725,7 @@ dependencies = [
  "tinyjson",
  "tracing",
  "tracing-subscriber",
- "wide 1.5.0",
+ "wide 1.6.1",
 ]
 
 [[package]]
@@ -760,7 +760,7 @@ dependencies = [
  "spec_math",
  "toml",
  "wasmtime-jit-icache-coherence",
- "wide 1.5.0",
+ "wide 1.6.1",
  "windows-sys 0.61.2",
 ]
 
@@ -952,9 +952,9 @@ dependencies = [
 
 [[package]]
 name = "wide"
-version = "1.5.0"
+version = "1.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dfdfe6a32973f2d1b268b8895845a8a96cac2f0191e72c27cc929036060dbf89"
+checksum = "de2aaf408e58689c2096682331b1f42bb2d9f2ed6b11560407d023cd0a6c634e"
 dependencies = [
  "bytemuck",
  "safe_arch 1.1.0",
